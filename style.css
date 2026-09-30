@@ -1,0 +1,114 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3c72, #2a5298 50%, #6a3093);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Dark layer so text stays readable on any image (B6) */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+body.dragging #overlay {
+  background: rgba(0, 0, 0, 0.6);
+  outline: 4px dashed rgba(255, 255, 255, 0.7);
+  outline-offset: -20px;
+}
+
+#content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+#clock {
+  font-size: clamp(5rem, 18vw, 11rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+#greeting {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 400;
+  margin: 12px 0 48px;
+}
+
+#focus {
+  min-height: 90px;
+}
+
+#focus-prompt label {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+#focus-input {
+  width: min(480px, 90vw);
+  font-size: 1.6rem;
+  text-align: center;
+  color: #fff;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  padding: 6px;
+  outline: none;
+  text-shadow: inherit;
+}
+
+#focus-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.focus-label {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+#focus-text {
+  margin: 0;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+#focus-text:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+#hint {
+  position: fixed;
+  bottom: 16px;
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.55;
+}
+
+[hidden] {
+  display: none !important;
+}
