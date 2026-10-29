@@ -29,6 +29,32 @@ def get_soup(page_url):
     return BeautifulSoup(response.text, "html.parser")
 
 
+def clean_description(text):
+    """Remove the duplicated text and the "...more" ending from a description.
+
+    The page contains the description twice: a truncated copy, then the full text,
+    then " ...more". We keep only the full text. Returns None if there is no text.
+    """
+    if text is None:
+        return None
+
+    # 1. Strip whitespace and the trailing "...more"
+    text = text.strip()
+    if text.endswith("...more"):
+        text = text[: -len("...more")].rstrip()
+
+    # 2. Use the first 40 characters as a marker. If the marker shows up again later
+    #    (search starts at position 1 so the first copy doesn't match itself),
+    #    everything before that second occurrence is the truncated copy: drop it.
+    marker = text[:40]
+    second_start = text.find(marker, 1) if marker else -1
+    if second_start != -1:
+        text = text[second_start:]
+
+    # 3. No repeat found: text is returned as it is. Empty text counts as no description.
+    return text or None
+
+
 def scrape_details(book_url):
     """Request one book's detail page and return category, description, image_url."""
     soup = get_soup(book_url)
@@ -43,7 +69,7 @@ def scrape_details(book_url):
     if header is not None:
         paragraph = header.find_next_sibling("p")
         if paragraph is not None:
-            description = paragraph.get_text(strip=True)
+            description = clean_description(paragraph.get_text(strip=True))
 
     # The cover image src is relative (e.g. "../../media/cache/...jpg"),
     # so urljoin turns it into a full URL using the detail page's own address.
@@ -115,9 +141,11 @@ def scrape_books(limit):
 
 
 if __name__ == "__main__":
-    # Quick standalone check: scrape a few books and print them.
+    # Quick standalone check: scrape 3 books and print their cleaned descriptions.
     # (The real number of books to scrape is MAX_BOOKS in main.py.)
     results = scrape_books(3)
     print(f"Scraped {len(results)} books\n")
     for book in results:
-        print(book)
+        print(book["title"])
+        print(book["description"])
+        print()
