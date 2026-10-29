@@ -1,5 +1,5 @@
--- Schema for the `books` table.
--- Run this in the Supabase SQL Editor (it matches what scraper.py outputs).
+-- Schema for the `books` table (final state of the project).
+-- Run this in the Supabase SQL Editor. It matches what scraper.py outputs.
 
 create table books (
   id          bigint generated always as identity primary key,
@@ -17,14 +17,20 @@ create table books (
 -- Row Level Security: blocks every request unless a policy allows it.
 alter table books enable row level security;
 
--- An upsert needs permission to read, insert and update.
-create policy "anon can read"   on books for select to anon using (true);
-create policy "anon can insert" on books for insert to anon with check (true);
-create policy "anon can update" on books for update to anon using (true) with check (true);
+-- Read-only for the public (anon / publishable) key: anyone can read the books,
+-- but with no insert, update or delete policy nobody can change them.
+create policy "anon can read" on books for select to anon using (true);
 
--- If you created the table earlier WITHOUT the last three columns,
--- don't rerun the create statement; run this instead:
--- alter table books
---   add column category    text,
---   add column description text,
---   add column image_url   text;
+
+-- ---------------------------------------------------------------------------
+-- To RE-SCRAPE (python main.py) the upsert needs write access.
+-- Add these two policies temporarily, run main.py, then drop them again.
+-- ---------------------------------------------------------------------------
+
+-- Add (before scraping):
+-- create policy "anon can insert" on books for insert to anon with check (true);
+-- create policy "anon can update" on books for update to anon using (true) with check (true);
+
+-- Drop (after scraping):
+-- drop policy "anon can insert" on books;
+-- drop policy "anon can update" on books;
