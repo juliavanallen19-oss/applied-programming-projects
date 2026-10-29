@@ -14,6 +14,9 @@ from scraper import scrape_books
 
 TABLE_NAME = "books"
 
+# How many books to scrape. Change this number to scrape more or fewer.
+MAX_BOOKS = 50
+
 # Same connection setup as supabase_test.py
 load_dotenv()
 url = os.getenv("SUPABASE_URL")
@@ -25,7 +28,7 @@ if not url or not key:
 supabase = create_client(url, key)
 
 # 1. Scrape: a list of dicts with title, price, rating, in_stock, url
-books = scrape_books(10)
+books = scrape_books(MAX_BOOKS)
 print(f"Scraped {len(books)} books")
 
 # 2. Add a timestamp to every book. The database default only applies to new rows,
