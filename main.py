@@ -1,4 +1,4 @@
-"""TVmaze episode lister - Step 2: error handling + credit.
+"""TVmaze episode lister - Step 3: menu + cast.
 
 Type a show name -> get the list of its episodes.
 Data: TVmaze (https://www.tvmaze.com), licensed CC BY-SA 4.0.
@@ -46,6 +46,21 @@ def get_episodes(show_id):
     return get_json(f"/shows/{show_id}/episodes")
 
 
+def get_cast(show_id):
+    """Call 3: get the cast of a show using its id."""
+    return get_json(f"/shows/{show_id}/cast")
+
+
+def show_episodes(show):
+    for episode in get_episodes(show["id"]):
+        print(f"S{episode['season']:02d}E{episode['number']:02d}  {episode['name']}")
+
+
+def show_cast(show):
+    for entry in get_cast(show["id"]):
+        print(f"{entry['person']['name']}  as  {entry['character']['name']}")
+
+
 def main():
     name = input("Show name: ").strip()
     if not name:
@@ -56,9 +71,19 @@ def main():
     except ShowNotFound:
         raise SystemExit(f'No show found for "{name}". Check the spelling.')
 
-    print(f"\nFound: {show['name']} (id {show['id']})\n")
-    for episode in get_episodes(show["id"]):
-        print(f"S{episode['season']:02d}E{episode['number']:02d}  {episode['name']}")
+    print(f"\nFound: {show['name']} (id {show['id']})")
+
+    while True:
+        choice = input("\n1 = episodes, 2 = cast, 0 = quit: ").strip()
+        print()
+        if choice == "1":
+            show_episodes(show)
+        elif choice == "2":
+            show_cast(show)
+        elif choice == "0":
+            break
+        else:
+            print("Please type 1, 2 or 0.")
 
     print(f"\n{CREDIT}")
 

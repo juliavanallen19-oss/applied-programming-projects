@@ -19,7 +19,7 @@ Julia must truly **understand the API system**: endpoint names, why IDs are used
 ## How to work (rules for Claude)
 - Work **step by step**; explain each step in **simple English, concise bullets**.
 - Claude writes and runs all code; Julia does not edit code.
-- After each step, ask Julia **ONE short multiple-choice question** to check understanding.
+- ~~Quiz questions after each step~~ — Julia asked to stop them (2026-11-18). Do NOT ask check questions.
 - **Commit to git after each step** with a clear message.
 - Tech: Python, `requests` library, virtual environment in `.venv` (not committed).
 - Keep it simple and get done fast.
