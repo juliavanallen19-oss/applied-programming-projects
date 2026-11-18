@@ -1,9 +1,10 @@
-"""TVmaze episode lister - Step 4: seasons + episode by number.
+"""TVmaze episode lister - Step 5: schedule.
 
 Type a show name -> get the list of its episodes.
 Data: TVmaze (https://www.tvmaze.com), licensed CC BY-SA 4.0.
 """
 
+import datetime
 import time
 
 import requests
@@ -92,20 +93,44 @@ def show_one_episode(show):
     print(f"\nS{ep['season']:02d}E{ep['number']:02d}  {ep['name']}  (aired {ep['airdate']})")
 
 
-def main():
+def get_schedule(country, date):
+    """Call 6: what airs in a country on a day. No show id needed here!"""
+    return get_json("/schedule", params={"country": country, "date": date})
+
+
+def show_schedule():
+    country = input("Country code (e.g. US, GB, DE) [US]: ").strip().upper() or "US"
+    today = datetime.date.today().isoformat()
+    date = input(f"Date YYYY-MM-DD [{today}]: ").strip() or today
+    try:
+        datetime.date.fromisoformat(date)
+    except ValueError:
+        print("Date must look like 2026-11-18.")
+        return
+
+    items = get_schedule(country, date)
+    if not items:
+        print("Nothing found for that country and date.")
+        return
+    print(f"\nAiring in {country} on {date} (first 20):\n")
+    for item in sorted(items, key=lambda x: x["airtime"] or "")[:20]:
+        print(f"{item['airtime'] or '--:--'}  {item['show']['name']} - S{item['season']:02d}E{item['number'] or 0:02d} {item['name']}")
+
+
+def search_show():
     name = input("Show name: ").strip()
     if not name:
-        raise SystemExit("Please type a show name.")
-
+        print("Please type a show name.")
+        return
     try:
         show = find_show(name)
     except ShowNotFound:
-        raise SystemExit(f'No show found for "{name}". Check the spelling.')
+        print(f'No show found for "{name}". Check the spelling.')
+        return
 
     print(f"\nFound: {show['name']} (id {show['id']})")
-
     while True:
-        choice = input("\n1 = episodes, 2 = cast, 3 = seasons, 4 = one episode, 0 = quit: ").strip()
+        choice = input("\n1 = episodes, 2 = cast, 3 = seasons, 4 = one episode, 0 = back: ").strip()
         print()
         if choice == "1":
             show_episodes(show)
@@ -116,9 +141,23 @@ def main():
         elif choice == "4":
             show_one_episode(show)
         elif choice == "0":
-            break
+            return
         else:
             print("Please type 1, 2, 3, 4 or 0.")
+
+
+def main():
+    while True:
+        choice = input("\n1 = search a show, 2 = TV schedule, 0 = quit: ").strip()
+        print()
+        if choice == "1":
+            search_show()
+        elif choice == "2":
+            show_schedule()
+        elif choice == "0":
+            break
+        else:
+            print("Please type 1, 2 or 0.")
 
     print(f"\n{CREDIT}")
 
