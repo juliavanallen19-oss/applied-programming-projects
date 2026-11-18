@@ -2,6 +2,22 @@
 
 Small Python program using the open [TVmaze API](https://www.tvmaze.com/api) (no API key needed).
 
+## Quick start (for reviewers)
+
+Needs [Python 3](https://www.python.org/downloads/) installed. Then:
+
+- **Mac:** double-click `start.command`
+  (if macOS blocks it: right-click -> Open, or run `bash start.command` in Terminal)
+- **Windows:** double-click `start.bat`
+- **Any system, manually:**
+  ```bash
+  python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+  pip install -r requirements.txt
+  python app.py
+  ```
+
+The first start takes ~30 seconds (installs the packages). The browser opens at http://127.0.0.1:5001.
+
 ## Run
 
 ```bash
