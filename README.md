@@ -23,6 +23,8 @@ python main.py     # or: simple terminal version
 | Menu | Endpoint |
 |------|----------|
 | find show (name -> id) | `/singlesearch/shows?q=NAME` |
+| suggestions while typing (several matches) | `/search/shows?q=NAME` |
+| open a show by id | `/shows/{id}` |
 | episodes | `/shows/{id}/episodes` |
 | cast | `/shows/{id}/cast` |
 | seasons | `/shows/{id}/seasons` |

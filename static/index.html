@@ -64,6 +64,25 @@
   .card b { display: block; }
   .card span { color: var(--muted); font-size: 13px; }
   .time { color: var(--accent); font-weight: 800; min-width: 54px; font-variant-numeric: tabular-nums; }
+  .logo { cursor: pointer; }
+  .searchbox { position: relative; flex: 1; min-width: 200px; display: flex; }
+  .searchbox input { flex: 1; }
+  #suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; z-index: 10; box-shadow: 0 12px 30px #0008; }
+  #suggest:empty { display: none; }
+  #suggest .opt { display: flex; gap: 12px; align-items: center; padding: 8px 12px; cursor: pointer; }
+  #suggest .opt:hover { background: var(--panel2); }
+  #suggest img, #suggest .noimg { width: 34px; height: 48px; border-radius: 6px; object-fit: cover; background: var(--panel2); }
+  #suggest small { color: var(--muted); }
+  .back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-weight: 600; padding: 4px 0 14px; }
+  .back:hover { color: var(--text); }
+  h2.section { font-size: 18px; margin: 22px 0 12px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+  .chips button:hover { border-color: var(--accent2); }
+  .card.click { cursor: pointer; transition: transform .15s; }
+  .card.click:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .row.click { cursor: pointer; }
+  .row.click:hover { border-color: var(--accent2); }
   footer { margin: 40px 0 30px; color: var(--muted); font-size: 13px; text-align: center; }
   footer a { color: var(--accent2); }
   .hidden { display: none; }
@@ -73,7 +92,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="logo">Show<span>finder</span></div>
+    <div class="logo" id="logo" title="Home">Show<span>finder</span></div>
     <nav>
       <button id="nav-shows" class="active">Search a show</button>
       <button id="nav-schedule">TV schedule</button>
@@ -83,10 +102,10 @@
   <!-- SHOWS VIEW -->
   <section id="view-shows">
     <form class="bar" id="search-form">
-      <input class="grow" id="q" placeholder="Type a show name, e.g. Big Bang Theory" autofocus>
+      <div class="searchbox"><input id="q" autocomplete="off" placeholder="Type a show name, e.g. Big Bang Theory" autofocus><div id="suggest"></div></div>
       <button class="btn" type="submit" style="align-self:stretch">Search</button>
     </form>
-    <div id="show-area"><div class="msg">Search for a show to see its episodes, cast and seasons.</div></div>
+    <div id="show-area"></div>
   </section>
 
   <!-- SCHEDULE VIEW -->
@@ -137,7 +156,6 @@
       document.getElementById(view).classList.toggle("hidden", key !== name);
     }
   }
-  document.getElementById("nav-shows").onclick = () => switchView("shows");
   document.getElementById("nav-schedule").onclick = () => { switchView("schedule"); };
 
   // ---- show search ----
@@ -146,11 +164,79 @@
     ev.preventDefault();
     const name = document.getElementById("q").value.trim();
     if (!name) return;
+    hideSuggest();
     show(showArea, message("Searching…"));
     try {
       renderShow(await api("/api/search?q=" + encodeURIComponent(name)));
     } catch (e) { show(showArea, message(e.message, true)); }
   };
+
+  // open a show directly by its id (no name search needed!)
+  async function openShow(id) {
+    switchView("shows");
+    hideSuggest();
+    show(showArea, message("Loading…"));
+    try { renderShow(await api("/api/show/" + id)); }
+    catch (e) { show(showArea, message(e.message, true)); }
+  }
+
+  // ---- suggestions while typing ----
+  const suggestBox = document.getElementById("suggest"), qInput = document.getElementById("q");
+  let timer;
+  function hideSuggest() { suggestBox.replaceChildren(); }
+  qInput.addEventListener("input", () => {
+    clearTimeout(timer);
+    const text = qInput.value.trim();
+    if (text.length < 2) return hideSuggest();
+    timer = setTimeout(async () => {
+      try {
+        const list = await api("/api/suggest?q=" + encodeURIComponent(text));
+        if (qInput.value.trim() !== text) return; // outdated answer
+        suggestBox.replaceChildren(...list.map(s => {
+          const o = el("div", { class: "opt" },
+            s.image ? el("img", { src: https(s.image), alt: "" }) : el("div", { class: "noimg" }),
+            el("div", {}, el("div", {}, s.name), el("small", {}, s.year || "")));
+          o.onmousedown = ev => { ev.preventDefault(); qInput.value = s.name; openShow(s.id); };
+          return o;
+        }));
+      } catch (e) { hideSuggest(); }
+    }, 250);
+  });
+  qInput.addEventListener("blur", hideSuggest);
+  qInput.addEventListener("keydown", ev => { if (ev.key === "Escape") hideSuggest(); });
+
+  // ---- recent searches (saved in this browser only) ----
+  function getRecent() { try { return JSON.parse(localStorage.getItem("recent") || "[]"); } catch (e) { return []; } }
+  function addRecent(s) {
+    try { localStorage.setItem("recent", JSON.stringify([{ id: s.id, name: s.name }, ...getRecent().filter(r => r.id !== s.id)].slice(0, 8))); } catch (e) {}
+  }
+
+  // ---- landing page ----
+  async function goHome() {
+    switchView("shows");
+    qInput.value = "";
+    hideSuggest();
+    const parts = [];
+    const recent = getRecent();
+    if (recent.length) {
+      parts.push(el("h2", { class: "section" }, "Recently viewed"),
+        el("div", { class: "chips" }, recent.map(r => { const b = el("button", {}, r.name); b.onclick = () => openShow(r.id); return b; })));
+    }
+    const trendBox = el("div", {}, message("Loading what's on tonight…"));
+    parts.push(el("h2", { class: "section" }, "Top rated on TV today (US)"), trendBox);
+    show(showArea, el("div", { class: "msg" }, "Search for a show above, or pick one below."), ...parts);
+    try {
+      const list = await api("/api/trending");
+      show(trendBox, el("div", { class: "grid" }, list.map(s => {
+        const c = el("div", { class: "card click" }, el("img", { src: https(s.image), alt: s.name, loading: "lazy" }),
+          el("div", { class: "t" }, el("b", {}, s.name), el("span", { class: "rating" }, "★ " + s.rating)));
+        c.onclick = () => openShow(s.id);
+        return c;
+      })));
+    } catch (e) { show(trendBox, message(e.message, true)); }
+  }
+  document.getElementById("logo").onclick = goHome;
+  document.getElementById("nav-shows").onclick = goHome;
 
   function renderShow(s) {
     const meta = el("div", { class: "meta" },
@@ -178,7 +264,10 @@
       b.onclick = () => { tabs.querySelectorAll("button").forEach(x => x.classList.remove("active")); b.classList.add("active"); fn(); };
       tabs.append(b);
     }
-    show(showArea, hero, tabs, content);
+    addRecent(s);
+    const back = el("button", { class: "back" }, "← Back to start");
+    back.onclick = goHome;
+    show(showArea, back, hero, tabs, content);
     tabs.firstChild.click();
   }
 
@@ -244,6 +333,7 @@
   }
 
   // ---- schedule ----
+  const clickable = (node, id) => { node.onclick = () => openShow(id); return node; };
   const dateInput = document.getElementById("date");
   dateInput.value = new Date().toLocaleDateString("sv-SE"); // today as YYYY-MM-DD
   const scheduleArea = document.getElementById("schedule-area");
@@ -256,11 +346,12 @@
       if (!items.length) return show(scheduleArea, message("Nothing found for that country and date."));
       items.sort((a, b) => (a.airtime || "").localeCompare(b.airtime || ""));
       show(scheduleArea, ...items.map(i =>
-        el("div", { class: "row" }, el("div", { class: "time" }, i.airtime || "--:--"),
+        clickable(el("div", { class: "row click", title: "Open this show" }, el("div", { class: "time" }, i.airtime || "--:--"),
           el("div", {}, el("h3", {}, i.show.name),
-            el("small", {}, `S${pad(i.season)}E${pad(i.number)} · ${i.name}` + (i.show.network ? " · " + i.show.network.name : ""))))));
+            el("small", {}, `S${pad(i.season)}E${pad(i.number)} · ${i.name}` + (i.show.network ? " · " + i.show.network.name : ""))), ), i.show.id)));
     } catch (e) { show(scheduleArea, message(e.message, true)); }
   };
+  goHome();
 </script>
 </body>
 </html>

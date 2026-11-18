@@ -36,6 +36,47 @@ def search():
         return jsonify(error=f'No show found for "{name}". Check the spelling.'), 404
 
 
+@app.route("/api/suggest")
+def suggest():
+    name = request.args.get("q", "").strip()
+    if len(name) < 2:
+        return jsonify([])
+    results = tvmaze.search_shows(name)[:6]
+    return jsonify([
+        {
+            "id": r["show"]["id"],
+            "name": r["show"]["name"],
+            "year": (r["show"].get("premiered") or "")[:4],
+            "image": (r["show"].get("image") or {}).get("medium"),
+        }
+        for r in results
+    ])
+
+
+@app.route("/api/trending")
+def trending():
+    """Best-rated shows airing today in the US (from the schedule endpoint)."""
+    today = datetime.date.today().isoformat()
+    shows = {}
+    for item in tvmaze.get_schedule("US", today):
+        s = item["show"]
+        if s.get("image") and (s.get("rating") or {}).get("average"):
+            shows[s["id"]] = s
+    best = sorted(shows.values(), key=lambda s: s["rating"]["average"], reverse=True)[:12]
+    return jsonify([
+        {"id": s["id"], "name": s["name"], "image": s["image"]["medium"], "rating": s["rating"]["average"]}
+        for s in best
+    ])
+
+
+@app.route("/api/show/<int:show_id>")
+def show_by_id(show_id):
+    try:
+        return jsonify(tvmaze.get_show(show_id))
+    except tvmaze.NotFound:
+        return jsonify(error="Show not found."), 404
+
+
 @app.route("/api/show/<int:show_id>/episodes")
 def episodes(show_id):
     return jsonify(tvmaze.get_episodes(show_id))

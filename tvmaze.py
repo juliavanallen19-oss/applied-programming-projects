@@ -51,6 +51,16 @@ def find_show(name):
     return get_json("/singlesearch/shows", params={"q": name})
 
 
+def search_shows(name):
+    """Search by name, returns SEVERAL matches (best first). Used for suggestions."""
+    return get_json("/search/shows", params={"q": name})
+
+
+def get_show(show_id):
+    """Get one show directly by its id."""
+    return get_json(f"/shows/{show_id}")
+
+
 def get_episodes(show_id):
     return get_json(f"/shows/{show_id}/episodes")
 
