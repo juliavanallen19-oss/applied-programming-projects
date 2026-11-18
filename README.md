@@ -7,10 +7,16 @@ Small Python program using the open [TVmaze API](https://www.tvmaze.com/api) (no
 ```bash
 cd /Users/juliavanallen/Uni/TVMaze-API/TvMaze-API
 source .venv/bin/activate          # turn on the virtual environment
-python main.py
+python app.py      # web interface: opens http://127.0.0.1:5001 in your browser (stop with Ctrl+C)
+python main.py     # or: simple terminal version
 ```
 
 (First time on a new computer: `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`)
+
+## Files
+- `tvmaze.py` - all API calls and error handling
+- `app.py` + `static/index.html` - web interface (Flask)
+- `main.py` - terminal version
 
 ## Features and endpoints
 
