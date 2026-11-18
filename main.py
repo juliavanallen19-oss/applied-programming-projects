@@ -1,4 +1,4 @@
-"""TVmaze episode lister - Step 3: menu + cast.
+"""TVmaze episode lister - Step 4: seasons + episode by number.
 
 Type a show name -> get the list of its episodes.
 Data: TVmaze (https://www.tvmaze.com), licensed CC BY-SA 4.0.
@@ -51,6 +51,18 @@ def get_cast(show_id):
     return get_json(f"/shows/{show_id}/cast")
 
 
+def get_seasons(show_id):
+    """Call 4: get the seasons of a show using its id."""
+    return get_json(f"/shows/{show_id}/seasons")
+
+
+def get_episode_by_number(show_id, season, number):
+    """Call 5: get ONE episode by season and episode number."""
+    return get_json(
+        f"/shows/{show_id}/episodebynumber", params={"season": season, "number": number}
+    )
+
+
 def show_episodes(show):
     for episode in get_episodes(show["id"]):
         print(f"S{episode['season']:02d}E{episode['number']:02d}  {episode['name']}")
@@ -59,6 +71,25 @@ def show_episodes(show):
 def show_cast(show):
     for entry in get_cast(show["id"]):
         print(f"{entry['person']['name']}  as  {entry['character']['name']}")
+
+
+def show_seasons(show):
+    for season in get_seasons(show["id"]):
+        print(f"Season {season['number']}: {season['episodeOrder']} episodes (premiere {season['premiereDate']})")
+
+
+def show_one_episode(show):
+    season = input("Season number: ").strip()
+    number = input("Episode number: ").strip()
+    if not (season.isdigit() and number.isdigit()):
+        print("Please type numbers only.")
+        return
+    try:
+        ep = get_episode_by_number(show["id"], season, number)
+    except ShowNotFound:
+        print("That episode does not exist.")
+        return
+    print(f"\nS{ep['season']:02d}E{ep['number']:02d}  {ep['name']}  (aired {ep['airdate']})")
 
 
 def main():
@@ -74,16 +105,20 @@ def main():
     print(f"\nFound: {show['name']} (id {show['id']})")
 
     while True:
-        choice = input("\n1 = episodes, 2 = cast, 0 = quit: ").strip()
+        choice = input("\n1 = episodes, 2 = cast, 3 = seasons, 4 = one episode, 0 = quit: ").strip()
         print()
         if choice == "1":
             show_episodes(show)
         elif choice == "2":
             show_cast(show)
+        elif choice == "3":
+            show_seasons(show)
+        elif choice == "4":
+            show_one_episode(show)
         elif choice == "0":
             break
         else:
-            print("Please type 1, 2 or 0.")
+            print("Please type 1, 2, 3, 4 or 0.")
 
     print(f"\n{CREDIT}")
 
