@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showfinder</title>
+<style>
+  :root {
+    --bg: #0e0f1a; --panel: #171828; --panel2: #1f2135; --line: #2b2e4a;
+    --text: #eceefc; --muted: #9a9dc0; --accent: #ff4d6d; --accent2: #7c5cff; --star: #ffc857;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 10% -10%, #2a1d4d55, transparent), var(--bg);
+    color: var(--text); font-family: -apple-system, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.5;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0 8px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .logo { font-size: 24px; font-weight: 800; letter-spacing: -.5px; }
+  .logo span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+  nav button { background: none; border: 0; color: var(--muted); padding: 8px 18px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; }
+  nav button.active { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; }
+  form.bar { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; }
+  input {
+    background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 12px;
+    padding: 13px 16px; font: inherit; outline: none; min-width: 0;
+  }
+  input:focus { border-color: var(--accent2); }
+  input.grow { flex: 1; min-width: 200px; }
+  label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); gap: 4px; }
+  .btn {
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; border: 0; border-radius: 12px;
+    padding: 13px 22px; font: inherit; font-weight: 700; cursor: pointer; align-self: flex-end;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .msg { padding: 14px 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .msg.error { border-color: var(--accent); color: #ffb3c0; }
+  .hero { display: flex; gap: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin-bottom: 20px; }
+  .poster { width: 200px; min-width: 200px; aspect-ratio: 2/3; border-radius: 14px; object-fit: cover; background: var(--panel2); }
+  .hero h1 { margin: 0 0 6px; font-size: 32px; letter-spacing: -.5px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; align-items: center; }
+  .chip { background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 13px; color: var(--muted); }
+  .rating { color: var(--star); font-weight: 700; }
+  .hero p { color: #cfd1ee; margin: 0 0 10px; }
+  .idline { font-size: 13px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .tabs button { background: none; border: 0; color: var(--muted); padding: 10px 16px; cursor: pointer; font: inherit; font-weight: 600; border-bottom: 3px solid transparent; }
+  .tabs button.active { color: var(--text); border-color: var(--accent); }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pills button { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+  .pills button.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .row { display: flex; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .row img { width: 140px; min-width: 140px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; background: var(--panel2); }
+  .row .noimg { width: 140px; min-width: 140px; aspect-ratio: 16/9; border-radius: 8px; background: var(--panel2); }
+  .row h3 { margin: 0; font-size: 16px; }
+  .row .num { color: var(--accent); font-weight: 700; margin-right: 8px; }
+  .row small { color: var(--muted); }
+  .row p { margin: 6px 0 0; color: #b9bbdc; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .card img, .card .noimg { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--panel2); display: block; }
+  .card div.t { padding: 10px 12px; }
+  .card b { display: block; }
+  .card span { color: var(--muted); font-size: 13px; }
+  .time { color: var(--accent); font-weight: 800; min-width: 54px; font-variant-numeric: tabular-nums; }
+  .logo { cursor: pointer; }
+  .searchbox { position: relative; flex: 1; min-width: 200px; display: flex; }
+  .searchbox input { flex: 1; }
+  #suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; z-index: 10; box-shadow: 0 12px 30px #0008; }
+  #suggest:empty { display: none; }
+  #suggest .opt { display: flex; gap: 12px; align-items: center; padding: 8px 12px; cursor: pointer; }
+  #suggest .opt:hover { background: var(--panel2); }
+  #suggest img, #suggest .noimg { width: 34px; height: 48px; border-radius: 6px; object-fit: cover; background: var(--panel2); }
+  #suggest small { color: var(--muted); }
+  .back { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; font-weight: 600; padding: 4px 0 14px; }
+  .back:hover { color: var(--text); }
+  h2.section { font-size: 18px; margin: 22px 0 12px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+  .chips button:hover { border-color: var(--accent2); }
+  .card.click { cursor: pointer; transition: transform .15s; }
+  .card.click:hover { transform: translateY(-4px); border-color: var(--accent2); }
+  .row.click { cursor: pointer; }
+  .row.click:hover { border-color: var(--accent2); }
+  footer { margin: 40px 0 30px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer a { color: var(--accent2); }
+  .hidden { display: none; }
+  @media (max-width: 640px) { .hero { flex-direction: column; } .poster { width: 140px; min-width: 0; } .row img, .row .noimg { width: 100px; min-width: 100px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" id="logo" title="Home">Show<span>finder</span></div>
+    <nav>
+      <button id="nav-shows" class="active">Search a show</button>
+      <button id="nav-schedule">TV schedule</button>
+    </nav>
+  </header>
+
+  <!-- SHOWS VIEW -->
+  <section id="view-shows">
+    <form class="bar" id="search-form">
+      <div class="searchbox"><input id="q" autocomplete="off" placeholder="Type a show name, e.g. Big Bang Theory" autofocus><div id="suggest"></div></div>
+      <button class="btn" type="submit" style="align-self:stretch">Search</button>
+    </form>
+    <div id="show-area"></div>
+  </section>
+
+  <!-- SCHEDULE VIEW -->
+  <section id="view-schedule" class="hidden">
+    <form class="bar" id="schedule-form">
+      <label>Country code <input id="country" value="US" maxlength="2" style="width:110px"></label>
+      <label>Date <input id="date" type="date"></label>
+      <button class="btn" type="submit">Show schedule</button>
+    </form>
+    <div id="schedule-area"></div>
+  </section>
+
+  <footer>
+    Data provided by <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze.com</a>,
+    licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+  </footer>
+</div>
+
+<script>
+  // Small helper: builds elements safely (text is never treated as HTML).
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "class") e.className = v; else e.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return e;
+  }
+  const plain = html => html ? new DOMParser().parseFromString(html, "text/html").body.textContent : "";
+  const https = url => url ? url.replace(/^http:/, "https:") : "";
+  const img = (obj, cls) => obj && obj.medium ? el("img", { src: https(obj.medium), alt: "", loading: "lazy", class: cls || "" }) : null;
+  const pad = n => String(n ?? 0).padStart(2, "0");
+
+  async function api(url) {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  }
+  const message = (text, error) => el("div", { class: "msg" + (error ? " error" : "") }, text);
+  const show = (area, ...nodes) => { area.replaceChildren(...nodes); };
+
+  // ---- navigation ----
+  const views = { shows: ["nav-shows", "view-shows"], schedule: ["nav-schedule", "view-schedule"] };
+  function switchView(name) {
+    for (const [key, [btn, view]] of Object.entries(views)) {
+      document.getElementById(btn).classList.toggle("active", key === name);
+      document.getElementById(view).classList.toggle("hidden", key !== name);
+    }
+  }
+  document.getElementById("nav-schedule").onclick = () => { switchView("schedule"); };
+
+  // ---- show search ----
+  const showArea = document.getElementById("show-area");
+  document.getElementById("search-form").onsubmit = async ev => {
+    ev.preventDefault();
+    const name = document.getElementById("q").value.trim();
+    if (!name) return;
+    hideSuggest();
+    show(showArea, message("Searching…"));
+    try {
+      renderShow(await api("/api/search?q=" + encodeURIComponent(name)));
+    } catch (e) { show(showArea, message(e.message, true)); }
+  };
+
+  // open a show directly by its id (no name search needed!)
+  async function openShow(id) {
+    switchView("shows");
+    hideSuggest();
+    show(showArea, message("Loading…"));
+    try { renderShow(await api("/api/show/" + id)); }
+    catch (e) { show(showArea, message(e.message, true)); }
+  }
+
+  // ---- suggestions while typing ----
+  const suggestBox = document.getElementById("suggest"), qInput = document.getElementById("q");
+  let timer;
+  function hideSuggest() { suggestBox.replaceChildren(); }
+  qInput.addEventListener("input", () => {
+    clearTimeout(timer);
+    const text = qInput.value.trim();
+    if (text.length < 2) return hideSuggest();
+    timer = setTimeout(async () => {
+      try {
+        const list = await api("/api/suggest?q=" + encodeURIComponent(text));
+        if (qInput.value.trim() !== text) return; // outdated answer
+        suggestBox.replaceChildren(...list.map(s => {
+          const o = el("div", { class: "opt" },
+            s.image ? el("img", { src: https(s.image), alt: "" }) : el("div", { class: "noimg" }),
+            el("div", {}, el("div", {}, s.name), el("small", {}, s.year || "")));
+          o.onmousedown = ev => { ev.preventDefault(); qInput.value = s.name; openShow(s.id); };
+          return o;
+        }));
+      } catch (e) { hideSuggest(); }
+    }, 250);
+  });
+  qInput.addEventListener("blur", hideSuggest);
+  qInput.addEventListener("keydown", ev => { if (ev.key === "Escape") hideSuggest(); });
+
+  // ---- recent searches (saved in this browser only) ----
+  function getRecent() { try { return JSON.parse(localStorage.getItem("recent") || "[]"); } catch (e) { return []; } }
+  function addRecent(s) {
+    try { localStorage.setItem("recent", JSON.stringify([{ id: s.id, name: s.name }, ...getRecent().filter(r => r.id !== s.id)].slice(0, 8))); } catch (e) {}
+  }
+
+  // ---- landing page ----
+  async function goHome() {
+    switchView("shows");
+    qInput.value = "";
+    hideSuggest();
+    const parts = [];
+    const recent = getRecent();
+    if (recent.length) {
+      parts.push(el("h2", { class: "section" }, "Recently viewed"),
+        el("div", { class: "chips" }, recent.map(r => { const b = el("button", {}, r.name); b.onclick = () => openShow(r.id); return b; })));
+    }
+    const trendBox = el("div", {}, message("Loading what's on tonight…"));
+    parts.push(el("h2", { class: "section" }, "Top rated on TV today (US)"), trendBox);
+    show(showArea, el("div", { class: "msg" }, "Search for a show above, or pick one below."), ...parts);
+    try {
+      const list = await api("/api/trending");
+      show(trendBox, el("div", { class: "grid" }, list.map(s => {
+        const c = el("div", { class: "card click" }, el("img", { src: https(s.image), alt: s.name, loading: "lazy" }),
+          el("div", { class: "t" }, el("b", {}, s.name), el("span", { class: "rating" }, "★ " + s.rating)));
+        c.onclick = () => openShow(s.id);
+        return c;
+      })));
+    } catch (e) { show(trendBox, message(e.message, true)); }
+  }
+  document.getElementById("logo").onclick = goHome;
+  document.getElementById("nav-shows").onclick = goHome;
+
+  function renderShow(s) {
+    const meta = el("div", { class: "meta" },
+      s.rating && s.rating.average ? el("span", { class: "rating" }, "★ " + s.rating.average) : null,
+      s.premiered ? el("span", { class: "chip" }, s.premiered.slice(0, 4) + (s.ended ? "–" + s.ended.slice(0, 4) : "–")) : null,
+      s.network || s.webChannel ? el("span", { class: "chip" }, (s.network || s.webChannel).name) : null,
+      s.status ? el("span", { class: "chip" }, s.status) : null,
+      (s.genres || []).map(g => el("span", { class: "chip" }, g)));
+
+    const hero = el("div", { class: "hero" },
+      s.image ? el("img", { class: "poster", src: https(s.image.medium), alt: "Poster of " + s.name }) : el("div", { class: "poster" }),
+      el("div", {}, el("h1", {}, s.name), meta, el("p", {}, plain(s.summary)),
+        el("div", { class: "idline" }, "TVmaze show id: " + s.id + " (used for every request below)")));
+
+    const content = el("div");
+    const tabs = el("div", { class: "tabs" });
+    const loaders = {
+      Episodes: () => loadEpisodes(s.id, content),
+      Cast: () => loadCast(s.id, content),
+      Seasons: () => loadSeasons(s.id, content),
+      "Find episode": () => episodeFinder(s.id, content),
+    };
+    for (const [label, fn] of Object.entries(loaders)) {
+      const b = el("button", {}, label);
+      b.onclick = () => { tabs.querySelectorAll("button").forEach(x => x.classList.remove("active")); b.classList.add("active"); fn(); };
+      tabs.append(b);
+    }
+    addRecent(s);
+    const back = el("button", { class: "back" }, "← Back to start");
+    back.onclick = goHome;
+    show(showArea, back, hero, tabs, content);
+    tabs.firstChild.click();
+  }
+
+  async function loadEpisodes(id, area) {
+    show(area, message("Loading episodes…"));
+    try {
+      const eps = await api(`/api/show/${id}/episodes`);
+      const seasons = [...new Set(eps.map(e => e.season))];
+      const list = el("div"), pills = el("div", { class: "pills" });
+      const draw = season => {
+        pills.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.s == season));
+        list.replaceChildren(...eps.filter(e => e.season === season).map(e =>
+          el("div", { class: "row" }, img(e.image) || el("div", { class: "noimg" }),
+            el("div", {},
+              el("h3", {}, el("span", { class: "num" }, `S${pad(e.season)}E${pad(e.number)}`), e.name),
+              el("small", {}, [e.airdate, e.runtime ? e.runtime + " min" : ""].filter(Boolean).join(" · ")),
+              el("p", {}, plain(e.summary))))));
+      };
+      for (const n of seasons) { const b = el("button", { "data-s": n }, "Season " + n); b.onclick = () => draw(n); pills.append(b); }
+      show(area, pills, list);
+      draw(seasons[0]);
+    } catch (e) { show(area, message(e.message, true)); }
+  }
+
+  async function loadCast(id, area) {
+    show(area, message("Loading cast…"));
+    try {
+      const cast = await api(`/api/show/${id}/cast`);
+      show(area, el("div", { class: "grid" }, cast.map(c =>
+        el("div", { class: "card" }, img(c.person.image) || el("div", { class: "noimg" }),
+          el("div", { class: "t" }, el("b", {}, c.person.name), el("span", {}, "as " + c.character.name))))));
+    } catch (e) { show(area, message(e.message, true)); }
+  }
+
+  async function loadSeasons(id, area) {
+    show(area, message("Loading seasons…"));
+    try {
+      const seasons = await api(`/api/show/${id}/seasons`);
+      show(area, el("div", { class: "grid" }, seasons.map(s =>
+        el("div", { class: "card" }, img(s.image) || el("div", { class: "noimg" }),
+          el("div", { class: "t" }, el("b", {}, "Season " + s.number),
+            el("span", {}, `${s.episodeOrder ?? "?"} episodes · ${s.premiereDate ?? "n/a"}`))))));
+    } catch (e) { show(area, message(e.message, true)); }
+  }
+
+  function episodeFinder(id, area) {
+    const result = el("div");
+    const season = el("input", { type: "number", min: 1, value: 1, style: "width:110px" });
+    const number = el("input", { type: "number", min: 1, value: 1, style: "width:110px" });
+    const form = el("form", { class: "bar" },
+      el("label", {}, "Season", season), el("label", {}, "Episode", number), el("button", { class: "btn", type: "submit" }, "Find"));
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      try {
+        const e = await api(`/api/show/${id}/episode?season=${season.value}&number=${number.value}`);
+        show(result, el("div", { class: "row" }, img(e.image) || el("div", { class: "noimg" }),
+          el("div", {}, el("h3", {}, el("span", { class: "num" }, `S${pad(e.season)}E${pad(e.number)}`), e.name),
+            el("small", {}, [e.airdate, e.runtime ? e.runtime + " min" : ""].filter(Boolean).join(" · ")),
+            el("p", {}, plain(e.summary)))));
+      } catch (err) { show(result, message(err.message, true)); }
+    };
+    show(area, form, result);
+  }
+
+  // ---- schedule ----
+  const clickable = (node, id) => { node.onclick = () => openShow(id); return node; };
+  const dateInput = document.getElementById("date");
+  dateInput.value = new Date().toLocaleDateString("sv-SE"); // today as YYYY-MM-DD
+  const scheduleArea = document.getElementById("schedule-area");
+  document.getElementById("schedule-form").onsubmit = async ev => {
+    ev.preventDefault();
+    show(scheduleArea, message("Loading schedule…"));
+    try {
+      const country = document.getElementById("country").value.trim() || "US";
+      const items = await api(`/api/schedule?country=${encodeURIComponent(country)}&date=${dateInput.value}`);
+      if (!items.length) return show(scheduleArea, message("Nothing found for that country and date."));
+      items.sort((a, b) => (a.airtime || "").localeCompare(b.airtime || ""));
+      show(scheduleArea, ...items.map(i =>
+        clickable(el("div", { class: "row click", title: "Open this show" }, el("div", { class: "time" }, i.airtime || "--:--"),
+          el("div", {}, el("h3", {}, i.show.name),
+            el("small", {}, `S${pad(i.season)}E${pad(i.number)} · ${i.name}` + (i.show.network ? " · " + i.show.network.name : ""))), ), i.show.id)));
+    } catch (e) { show(scheduleArea, message(e.message, true)); }
+  };
+  goHome();
+</script>
+</body>
+</html>
