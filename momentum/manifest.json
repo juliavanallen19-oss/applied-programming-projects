@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Momentum Focus",
+  "version": "1.0.0",
+  "description": "A calm new-tab page with a clock, your daily focus and your own background.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="overlay"></div>
+
+  <main id="content">
+    <time id="clock">00:00</time>
+    <h1 id="greeting"></h1>
+
+    <section id="focus">
+      <div id="focus-prompt">
+        <label for="focus-input">What is your main focus today?</label>
+        <input id="focus-input" type="text" autocomplete="off" maxlength="120">
+      </div>
+      <div id="focus-saved" hidden>
+        <p class="focus-label">Today</p>
+        <p id="focus-text" title="Click to edit"></p>
+      </div>
+    </section>
+
+    <p id="hint">Drop an image anywhere to set your background</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
