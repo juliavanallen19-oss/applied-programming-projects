@@ -68,3 +68,8 @@ The user writes one main goal for today, and it is saved.
 ## 5. Later (not V1)
 
 White noise, quote of the day, weather, and a settings page. Each one starts again from a new PM-doc section.
+
+Small improvements found in the audit (Dec 2026):
+- Show an error message when saving the image or the focus fails.
+- Reset the focus at midnight also in tabs that are already open.
+- An own extension icon.
