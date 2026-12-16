@@ -53,7 +53,7 @@ number of books is set by `MAX_BOOKS = 50` in `main.py`, so a full run takes abo
 | What | Where | Why |
 |---|---|---|
 | The 50 books (10 columns) | a table called `books` in Supabase, a free cloud database | The data lives separately from the code. Running the scraper again updates the table without changing any file, and both the Python scripts and the web page can read it. |
-| A snapshot of the table | [`books.json`](books.json) in this repository, created by `export_books.py` | A copy of the data that stays readable while Supabase is paused. On 14 Dec 2026 it was byte-identical to the live table. `download_covers.py` also reads it. |
+| A snapshot of the table | [`books.json`](books.json) in this repository, created by `export_books.py` | A copy of the data that stays readable while Supabase is paused. In my final check it was byte-identical to the live table. `download_covers.py` also reads it. |
 | Your favorites, read books, light/dark mode and grid/list layout | your own browser (`localStorage`, keys starting with `bookmark:`) | Personal marks stay on your computer. Nobody else sees them, and the Supabase table can stay read-only. |
 | Cover images (optional) | `covers/<id>.jpg` on your own computer, created by `download_covers.py` | A local copy of the covers. Not in the repository: the files are generated, and the page loads the covers directly from books.toscrape.com. |
 
@@ -178,7 +178,7 @@ who built an app that shows train delays: they also use Supabase. What I learned
 database is for data that is collected in a structured way and updated regularly, instead
 of keeping it in the code and on GitHub.
 
-**The schema.** In class the professor mentioned a schema, and in my notes I only wrote
+**The schema.** A schema came up in class, and in my notes I only wrote
 "something with a skeemer". I did not know what it meant or where it mattered. I
 understood it while building: when I added category, description and cover image to the
 scraper, the table needed three new columns as well, otherwise Supabase would not accept
@@ -199,8 +199,8 @@ for the TVmaze API project, with several chats there.
 Supabase emailed me that my free project would be paused because nobody used it. I looked
 for ways to keep it active and found that AI could build a small automatic request that
 contacts Supabase every day, so the project never counts as inactive. In class this was
-called a cron job: something that runs on a schedule instead of only when you ask. I asked
-the professor first, and since it is not needed for the submission, I did not build it.
+called a cron job: something that runs on a schedule instead of only when you ask. I checked
+in class first whether it was needed. Since it is not needed for the submission, I did not build it.
 Instead this README explains what happens when the project is paused, and the screenshots
 and `books.json` show the data. What I took from it is how much AI can do for me beyond
 writing code: it could become my agent that keeps a service running in the background.
@@ -213,7 +213,7 @@ writing code: it could become my agent that keeps a service running in the backg
   not to upgrade or build a workaround (see Learning). The data is still visible in the
   screenshots and in [`books.json`](books.json). To run it live, use your own free project
   ([Setup, Option 2](#option-2-run-everything-with-your-own-supabase-project)).
-- **Not re-run in the final check:** on 14 Dec 2026 I tested the project from a fresh copy.
+- **Not re-run in the final check:** I tested the project from a fresh copy.
   `main.py` and `supabase_test.py` were left out on purpose, because they write to the
   table and would need the write policies opened again. Their result is still checked: the
   live table matched the committed `books.json` exactly.
@@ -232,7 +232,7 @@ writing code: it could become my agent that keeps a service running in the backg
   file"), are in [`CLAUDE.md`](CLAUDE.md).
 - **Code:** Claude Code wrote all the code. I ran every command myself and tested the
   results. I did not read the code myself.
-- **This README and the audit:** in December 2026 Claude Code helped me run the audit, crop
+- **This README and the audit:** Claude Code helped me run the audit, crop
   the screenshots and write this README. The Learning section is based on my own answers.
 - **Other sources:** the data comes from books.toscrape.com. The Python libraries are
   requests, BeautifulSoup, supabase and python-dotenv. No tutorials and no external code.
