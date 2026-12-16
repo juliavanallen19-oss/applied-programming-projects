@@ -221,6 +221,9 @@ writing code: it could become my agent that keeps a service running in the backg
   steps are based on my own project and on `schema.sql`.
 - Only the first 50 of the site's 1,000 books are scraped (`MAX_BOOKS` in `main.py`).
 - The scraper stops at the first page that fails to load. There is no retry.
+- **Some descriptions have words glued together** (for example "RockabyeRockabye baby"),
+  because the scraper joins the lines of a description without a space. The same text is in
+  `books.json`. Not fixed, because it would mean scraping all 50 books again.
 - Scraping only runs when you start `main.py`. Nothing updates the table automatically.
 - The covers (from books.toscrape.com) and the fonts (from Google Fonts) are loaded from the
   internet, so the page needs internet.

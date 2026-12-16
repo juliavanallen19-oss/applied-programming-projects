@@ -148,6 +148,11 @@ After audit #2 only documentation changed: the clone URL and the Google Fonts bu
 README, the root README and this AUDIT.md. I checked them with a diff review and a search for
 keys, email addresses and local paths, so I did not run a third audit.
 
+One more change came later: in a separate review after audit #2 I found that some book
+descriptions have words glued together (for example "RockabyeRockabye baby"), because the
+scraper joins lines without a space. I added this to the README Limitations. Documentation
+only, no code change, checked with a diff review.
+
 ## Remaining limitations
 
 - The free Supabase project pauses when nobody uses it. The page then shows "The books could
@@ -155,6 +160,8 @@ keys, email addresses and local paths, so I did not run a third audit.
 - Setup Option 2 (with a brand-new Supabase project) was not tested from start to finish.
 - `main.py` and `supabase_test.py` were not re-run in the final check (see above).
 - The page needs internet for the covers and the fonts.
+- Some book descriptions have words glued together (scraper limitation, also in `books.json`);
+  not fixed, because it would mean scraping again.
 - The automated audit cannot see the database and cannot prove the project is safe; it only
   reports what it found.
 
@@ -165,7 +172,7 @@ I did the private-window check myself. Claude Code ran the other checks without 
 login, in a temporary folder outside the project, and deleted the folder afterwards.
 
 - **Logged out:** in a private browser window the root README, this folder, the README with
-  both screenshots and this AUDIT.md all showed correctly. All links and images in the READMEs
+  all three screenshots and this AUDIT.md all showed correctly. All links and images in the READMEs
   and AUDIT.md files were also checked without a login: 49 checked, none broken.
 - **Commit emails:** all 46 commits on GitHub show my GitHub noreply address. The 3 commits
   GitHub made on its website show GitHub's own address. No personal email.
