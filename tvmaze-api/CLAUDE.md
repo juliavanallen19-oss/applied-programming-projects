@@ -1,8 +1,7 @@
 # Project context
 
 ## Who
-- Julia, Master's student, **no programming background**, not a native English speaker.
-- Graded course task (Applied Programming).
+- Graded course task (Applied Programming). The student directs and tests; Claude Code writes and runs the code.
 
 ## Task
 Small Python program on the open TVmaze API (https://www.tvmaze.com/api, no API key).
@@ -14,12 +13,11 @@ Small Python program on the open TVmaze API (https://www.tvmaze.com/api, no API 
 - **Credit TVmaze** in the program (data is CC BY-SA 4.0).
 
 ## Main goal
-Julia must truly **understand the API system**: endpoint names, why IDs are used instead of names, what else can be built on it.
+The student must truly **understand the API system**: endpoint names, why IDs are used instead of names, what else can be built on it.
 
 ## How to work (rules for Claude)
 - Work **step by step**; explain each step in **simple English, concise bullets**.
-- Claude writes and runs all code; Julia does not edit code.
-- ~~Quiz questions after each step~~ — Julia asked to stop them (2026-11-18). Do NOT ask check questions.
+- Claude writes and runs all code; the student does not edit code.
 - **Commit to git after each step** with a clear message.
 - Tech: Python, `requests` library, virtual environment in `.venv` (not committed).
 - Keep it simple and get done fast.
