@@ -135,11 +135,12 @@ Suggestions, "Top rated" and "Recently viewed" are only in the web app.
    .venv\Scripts\activate
    pip install -r requirements.txt
    python app.py
+   python main.py   # or: terminal version
    ```
    The first three lines are needed only once. Next time, only activate the environment (line 2) and start the app.
-4. **Stop it:** close the Terminal window, or press Ctrl+C in it.
+4. **Stop it:** close the Terminal (Mac) or Command Prompt (Windows) window, or press Ctrl+C in it.
 
-If you see "Address already in use", Showfinder (or another program) is already running on port 5001. Close the other Terminal window and start again.
+If you see "Address already in use", Showfinder (or another program) is already running on port 5001. Close the other Terminal (Mac) or Command Prompt (Windows) window and start again.
 
 ## Learning
 
