@@ -171,8 +171,27 @@ and local paths, so I did not run a third audit.
 
 ## Checks after publishing
 
-> **To do (chat 8b):** open the repository while logged out of GitHub (README, this folder,
-> screenshots), check that all commits show the noreply address and that GitHub has only the
-> `main` branch, Download ZIP and double-click `start.command` (macOS Gatekeeper), fresh
-> `pip install -r requirements.txt`, then the web app and `main.py`. Results will be added
-> here.
+On 16 Dec 2026, after the push, I checked the public repository the way a visitor sees it.
+I did the browser and Finder checks myself. Claude Code ran the other checks without a GitHub
+login, in a temporary folder outside the project, and deleted the folder afterwards.
+
+- **Logged out:** in a private browser window the root README, this folder, the README with all
+  four screenshots and this AUDIT.md all showed correctly. All links and images in the READMEs and
+  AUDIT.md files were also checked without a login: 49 checked, none broken.
+- **Commit emails and branches:** all 46 commits on GitHub show my GitHub noreply address. The 3
+  commits GitHub made on its website show GitHub's own address. GitHub has only the `main` branch
+  (branches page and `git ls-remote origin`).
+- **Download ZIP and `start.command` (macOS 26):** I downloaded the ZIP in the browser and
+  double-clicked `start.command`. macOS said "start.command" Not Opened ("Apple could not verify
+  ... is free of malware"), with only Move to Trash and Done. Right-click, Open showed the same
+  message, so the tip in the README no longer worked. It only opened after System Settings,
+  Privacy & Security, **Open Anyway**, and one more **Open Anyway** in the next message. Then
+  Terminal set everything up (about 30 seconds) and Showfinder opened in the browser.
+  **Fix:** I replaced the tip in Setup step 2 of the README with these steps, in the same commit
+  as this section. The `bash start.command` route in Terminal is still there as an alternative.
+- **Fresh copy:** in a new clone of the public repository, `pip install -r requirements.txt`
+  installed exactly the listed versions. The web app loaded its start page and all 8 of its API
+  routes answered. In `main.py`, search, episodes, cast, seasons, one episode and the schedule
+  worked. A wrong country code showed the error message and went back to the menu.
+- **Limitations:** the macOS warning will appear for every visitor the first time, because the
+  file is not signed by Apple. Windows (`start.bat`) is still not tested.

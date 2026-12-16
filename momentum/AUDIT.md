@@ -139,6 +139,17 @@ audit.
 
 ## Checks after publishing
 
-> **To do (chat 8b):** open the repository while logged out of GitHub (README, this folder,
-> screenshots), check that all commits show the noreply address, Download ZIP and load
-> `momentum/` from it with Load unpacked, open one new tab. Results will be added here.
+On 16 Dec 2026, after the push, I checked the public repository the way a visitor sees it.
+I did the browser checks myself. Claude Code ran the other checks without a GitHub login,
+in a temporary folder outside the project.
+
+- **Logged out:** in a private browser window the root README, this folder, the README with
+  both screenshots and this AUDIT.md all showed correctly. All links and images in the READMEs
+  and AUDIT.md files were also checked without a login: 49 checked, none broken.
+- **Commit emails:** all 46 commits on GitHub show my GitHub noreply address. The 3 commits
+  GitHub made on its website show GitHub's own address. No personal email.
+- **Download ZIP:** I downloaded the ZIP in the browser, switched off my own copy of the
+  extension, loaded `momentum/` from the ZIP with Load unpacked and opened a new tab (Chrome 159,
+  macOS 26). The time, "Good evening" and the focus question showed correctly.
+- **Limitation:** this was one quick check of the new tab, not a repeat of all 16 acceptance
+  criteria. The code has not changed since those were tested (see [Functional check](#functional-check)).

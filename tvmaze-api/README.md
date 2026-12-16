@@ -115,7 +115,7 @@ Suggestions, "Top rated" and "Recently viewed" are only in the web app.
 
 1. **Get the code.** On GitHub click **Code → Download ZIP** and unzip it, or clone the repository with git. Then open the `tvmaze-api` folder.
 2. **Start it the easy way:**
-   - **Mac:** double-click `start.command`. If macOS blocks it, right-click it and choose **Open**, or open Terminal in the `tvmaze-api` folder and run `bash start.command`.
+   - **Mac:** double-click `start.command`. The first time, macOS says "start.command" Not Opened, because the file is not signed by Apple. Click **Done**, then open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to `start.command`, and confirm with **Open Anyway** once more. Or open Terminal in the `tvmaze-api` folder and run `bash start.command`.
    - **Windows:** double-click `start.bat`.
 
    The first start takes about 30 seconds: it creates a virtual environment (`.venv`) inside the folder and installs the packages. Then the browser opens Showfinder at http://127.0.0.1:5001.

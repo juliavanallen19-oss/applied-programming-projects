@@ -160,8 +160,24 @@ keys, email addresses and local paths, so I did not run a third audit.
 
 ## Checks after publishing
 
-> **To do (chat 8b):** open the repository while logged out of GitHub (README, this folder,
-> screenshots), check that all commits show the noreply address, Download ZIP and open
-> `index.html`, and from a fresh copy: new virtual environment, `pip install -r
-> requirements.txt`, `python scraper.py`, `python download_covers.py` (must download 50).
-> Results will be added here.
+On 16 Dec 2026, after the push, I checked the public repository the way a visitor sees it.
+I did the private-window check myself. Claude Code ran the other checks without a GitHub
+login, in a temporary folder outside the project, and deleted the folder afterwards.
+
+- **Logged out:** in a private browser window the root README, this folder, the README with
+  both screenshots and this AUDIT.md all showed correctly. All links and images in the READMEs
+  and AUDIT.md files were also checked without a login: 49 checked, none broken.
+- **Commit emails:** all 46 commits on GitHub show my GitHub noreply address. The 3 commits
+  GitHub made on its website show GitHub's own address. No personal email.
+- **Download ZIP:** the ZIP contains exactly the tracked files (no `.env`, no `covers/`).
+  Opened from the ZIP, `index.html` loaded all 50 books with covers, because the Supabase project
+  was active that day. The free project pauses when it is not used for a while (see the note at
+  the top of the README), so on another day the page can show "could not be loaded" instead.
+- **Fresh copy:** in a new clone of the public repository: new virtual environment,
+  `pip install -r requirements.txt` installed the pinned versions, `python scraper.py` printed
+  the first books and `python download_covers.py` reported "50 downloaded, 0 already existed,
+  0 failed or skipped". Afterwards `git status` was clean, so `.venv/` and `covers/` are ignored
+  as they should be. `main.py` and `supabase_test.py` were not run on purpose, because they write
+  to the database.
+- **Limitation:** setup Option 2 with a brand-new Supabase project is still not tested end to
+  end (see [Remaining limitations](#remaining-limitations)).
