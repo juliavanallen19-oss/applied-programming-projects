@@ -96,10 +96,10 @@ def search_show():
 
 
 def main():
-    try:
-        while True:
-            choice = input("\n1 = search a show, 2 = TV schedule, 0 = quit: ").strip()
-            print()
+    while True:
+        choice = input("\n1 = search a show, 2 = TV schedule, 0 = quit: ").strip()
+        print()
+        try:
             if choice == "1":
                 search_show()
             elif choice == "2":
@@ -108,8 +108,8 @@ def main():
                 break
             else:
                 print("Please type 1, 2 or 0.")
-    except ApiError as error:
-        print(f"Error: {error}")
+        except ApiError as error:  # e.g. no internet: show the message, then back to the menu
+            print(f"Error: {error}")
 
     print(f"\n{CREDIT}")
 
