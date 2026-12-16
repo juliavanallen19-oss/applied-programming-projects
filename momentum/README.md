@@ -59,7 +59,7 @@ After changing the code, click the reload icon on the extension card and open a 
 
 ## Learning
 
-**What I learned.** As a structured person, I usually start with a plan, but my plans are mostly lists of steps: first this, then that. For the PM-doc on 30 Sep I wrote down what the result has to do before anything existed. With sentences like "C6: An empty input is not saved." I had a clear idea of the final goal, and at the end I tested V1 by going through them one by one. That is the difference I learned: a list of steps tells me what to do next, but acceptance criteria tell me when I am really done.
+**What I learned.** As a structured person, I usually start with a plan, but my plans are mostly lists of steps: first this, then that. For the PM-doc in class I wrote down what the result has to do before anything existed. With sentences like "C6: An empty input is not saved." I had a clear idea of the final goal, and at the end I tested V1 by going through them one by one. That is the difference I learned: a list of steps tells me what to do next, but acceptance criteria tell me when I am really done.
 
 Working with Claude Code was not new to me. I had already built an online version of the game Hitster with it in my Introduction to Programming course. What impressed me here was how much a clear description helps: from the task and the PM-doc, Claude Code built a first V1 that already worked. For my other two projects in this course (Books to Scrape and TVmaze API) I did not write a PM-doc. A list of steps was enough there.
 
@@ -80,12 +80,12 @@ Working with Claude Code was not new to me. I had already built an online versio
 - **PM-doc:** I explained the class task to Claude Code. It told me how it understood the task and how it would write the PM-doc. I chose the three features, then read and confirmed the PM-doc.
 - **Code:** Claude Code wrote all the code of V1 (the commit "Building V1" is marked as co-authored by Claude). I did not read the code myself.
 - **Testing:** Claude ran the checks it could do. I did the ones that needed a person in Chrome. The console commands for the two time tests (greeting times and new day) came from Claude, and I typed them in.
-- **This README and the audit:** in December 2026 Claude Code helped me run the audit, crop the screenshots and write this README. The Learning section is based on my own answers.
+- **This README and the audit:** Claude Code helped me run the audit, crop the screenshots and write this README. The Learning section is based on my own answers.
 - **Other sources:** I looked at the real Momentum extension to understand the task, not to see how to build it. No tutorials and no external code.
 
 ## Manual test checklist
 
-Each line is one acceptance criterion from [PM-doc.md](PM-doc.md). All 16 passed when tested by hand in Chrome on 14 Dec 2026.
+Each line is one acceptance criterion from [PM-doc.md](PM-doc.md). All 16 passed when tested by hand in Chrome from a fresh copy of this repository.
 
 **A. Clock + greeting**
 - [x] New tab shows this page (A1)
