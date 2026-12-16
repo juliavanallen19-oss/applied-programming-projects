@@ -109,8 +109,8 @@ It scrapes 3 books and prints their titles and descriptions.
 
 1. Get the code and open the project folder:
    ```bash
-   git clone <repository-url>
-   cd <repository-folder>/book-scraper
+   git clone https://github.com/juliavanallen19-oss/applied-programming-projects.git
+   cd applied-programming-projects/book-scraper
    ```
 2. Create a virtual environment and install the dependencies (versions are pinned in
    `requirements.txt`):
@@ -222,7 +222,8 @@ writing code: it could become my agent that keeps a service running in the backg
 - Only the first 50 of the site's 1,000 books are scraped (`MAX_BOOKS` in `main.py`).
 - The scraper stops at the first page that fails to load. There is no retry.
 - Scraping only runs when you start `main.py`. Nothing updates the table automatically.
-- The covers on the page are loaded from books.toscrape.com, so the page needs internet.
+- The covers (from books.toscrape.com) and the fonts (from Google Fonts) are loaded from the
+  internet, so the page needs internet.
 
 **Assistance**
 - **AI tools:** Claude Cowork (desktop app) and Claude Code in VS Code. No other AI tools.
