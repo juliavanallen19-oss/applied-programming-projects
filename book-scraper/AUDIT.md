@@ -150,8 +150,8 @@ keys, email addresses and local paths, so I did not run a third audit.
 
 One more change came later: in a separate review after audit #2 I found that some book
 descriptions have words glued together (for example "RockabyeRockabye baby"), because the
-scraper joins lines without a space. I added this to the README Limitations. Documentation
-only, no code change, checked with a diff review.
+scraper joins lines without a space. I added this to the README Limitations (`e6de862`).
+Documentation only, no code change, checked with a diff review.
 
 ## Remaining limitations
 
