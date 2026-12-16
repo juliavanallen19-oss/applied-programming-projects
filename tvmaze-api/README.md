@@ -6,7 +6,7 @@
 
 Showfinder is a small web app that uses the open TVmaze API. You type the name of a TV show and see its episodes, cast and seasons, or you look up what is on TV in a country on a given day. There is also a simpler terminal version (`main.py`) with the same basic features.
 
-I built it for the class on 18 Nov 2026. The task was to build a small interface on top of the TVmaze API. The professor's example was to type "big bang theory", press Enter and get the list of episodes. That needs two endpoints: one that turns the show name into the show's id, and one that gets the episodes for that id. His real goal was that we understand which endpoints are called and why, so the README lists every endpoint the app uses (see [Data collection](#data-collection)).
+I built it for the class on 18 Nov 2026. The task was to build a small interface on top of the TVmaze API. The example in class was to type "big bang theory", press Enter and get the list of episodes. That needs two endpoints: one that turns the show name into the show's id, and one that gets the episodes for that id. The real goal was to understand which endpoints are called and why, so the README lists every endpoint the app uses (see [Data collection](#data-collection)).
 
 V1 starts from what most people know: the name of a show. Searching by episode name, a list of valid country codes and faster suggestions are left for a later version (see [Limitations](#limitations-and-assistance)).
 
@@ -76,7 +76,7 @@ Start Showfinder (see [Setup](#setup)). It opens in your browser at http://127.0
 - **Find episode:** type a season and episode number and click **Find** to see that one episode.
 - **← Back to start** returns to the start page.
 
-![TV schedule for the US on 15 Dec 2026](docs/screenshots/tvmaze_schedule.jpg)
+![TV schedule for the US on one day](docs/screenshots/tvmaze_schedule.jpg)
 
 **TV schedule**
 - Type a two-letter country code (e.g. `US`, `GB`, `DE`), pick a date (today by default) and click **Show schedule**.
@@ -149,7 +149,7 @@ If you see "Address already in use", Showfinder (or another program) is already 
 
 **A challenge and how I approached it.** The suggestions under the search box appear with a short delay. When I tested Showfinder, this felt a bit unsmooth, and I asked myself if I had to improve it. I decided it is fine as it is for V1: the suggestions work, and making them faster is something for a later version. I learned that not every small thing has to be fixed right away, as long as I write it down for later.
 
-**Deciding what goes into V1.** The same question came up for features. I started with what most people know: the name of a show. Sometimes you might want to go directly to one episode, by searching for its name. I left that for a later version, together with a list of country codes that work in the TV schedule. One of the professor's takeaways was "closing the scope": solve exactly the problem you want to solve. For me this meant a clear starting point for V1 and a list of what comes later.
+**Deciding what goes into V1.** The same question came up for features. I started with what most people know: the name of a show. Sometimes you might want to go directly to one episode, by searching for its name. I left that for a later version, together with a list of country codes that work in the TV schedule. One takeaway from class was "closing the scope": solve exactly the problem you want to solve. For me this meant a clear starting point for V1 and a list of what comes later.
 
 ## Limitations and assistance
 
@@ -166,7 +166,7 @@ If you see "Address already in use", Showfinder (or another program) is already 
 - **AI tools:** Claude Cowork, to create my API learning sheet in class (a short document explaining what an API is). Claude Code in VS Code, to build Showfinder. No other AI tools.
 - **Planning:** I gave Claude Code the task from class, and it wrote `CLAUDE.md` from that: the core feature, the extensions, and rules for working step by step with a commit after each step.
 - **Code:** Claude Code wrote and ran all the code (every step commit is marked as co-authored by Claude). I did not edit the code myself. I decided on the features, including the extras like suggestions and "Top rated", and tested the app in the browser.
-- **This README and the audit:** in December 2026 Claude Code helped me run the audit, fix the terminal version (it used to quit after any error), crop the screenshots and write this README. The Learning section is based on my own answers. Claude also read TVmaze's API page for its rules (see [Data collection](#data-collection)).
+- **This README and the audit:** Claude Code helped me run the audit, fix the terminal version (it used to quit after any error), crop the screenshots and write this README. The Learning section is based on my own answers. Claude also read TVmaze's API page for its rules (see [Data collection](#data-collection)).
 - **Other sources:** no tutorials, no other websites and no external code.
 
 ## Files
